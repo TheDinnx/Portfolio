@@ -1,4 +1,4 @@
-# MX / Dinnx
+# MX
 
 My corner of the internet. It looks like a Netscape window sitting on a dying CRT and it behaves like one too: back and forward buttons that really go back and forward, a location bar that changes, a tiny music player, a fake visitor counter that is honest about being fake.
 
@@ -75,8 +75,3 @@ Cloudflare Pages, free tier is plenty.
 ## Music
 
 Duvet is by bôa, No Surprises is by Radiohead. The files are here so the player has something to play, they belong to their artists. If you fork this, bring your own songs and edit `PLAYLIST` in `src/data.ts`.
-
-## Contact
-
-ssdcv@proton.me  
-GitHub [TheDinnx](https://github.com/TheDinnx), X [@Tsb7x](https://x.com/Tsb7x), TikTok [@u7mf](https://www.tiktok.com/@u7mf), Discord `8_2a`
