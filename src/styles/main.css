@@ -1664,20 +1664,19 @@ body.fx-no-fringe .title {
   }
 }
 
-
 @media (pointer: coarse) {
-  .crt::before,
-  .crt::after {
-    inset: -200px 0;
+  html {
+    height: 100%;
+    overflow: hidden;
+    background: #04010d;
   }
 
-  .noise {
-    inset: -200px -60px;
-  }
-}
-
-@media (pointer: coarse) and (max-width: 620px) {
-  .lens {
-    inset: -200px 0;
+  body {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: none;
   }
 }

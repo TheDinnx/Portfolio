@@ -83,5 +83,6 @@ export class Router {
     this.cleanup = route.mount?.(this.view)
     this.onRender(route, i)
     window.scrollTo(0, 0)
+    document.body.scrollTop = 0
   }
 }
