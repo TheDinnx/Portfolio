@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wired Node</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Silkscreen:wght@400;700&family=VT323&family=DotGothic16&display=swap" rel="stylesheet">
+</head>
+<body class="crt">
+<canvas id="stars"></canvas><div class="sky"></div><div class="noise"></div><div class="lens"></div><div class="roll"></div><div class="tear"></div><div class="osd osd-tl">PLAY ▶</div><div class="osd osd-bl">SP <span id="sp">0:00:00</span></div>
+<div id="win">
+<div class="title"><span id="ttl">Netscape - [Wired Node: about me]</span><span class="wb"><button id="wMin" title="minimize" aria-label="minimize"><svg viewBox="0 0 16 14" shape-rendering="crispEdges"><rect x="4" y="8" width="8" height="2"/></svg></button><button id="wMax" title="maximize" aria-label="maximize"><svg viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M4 2h8v9H4z" fill="none" stroke="currentColor" stroke-width="1"/><rect x="4" y="2" width="8" height="2"/></svg></button><button id="wClose" title="close" aria-label="close"><svg viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M5 3l1 0 1 1 1 1 1 1 1 1 1 1 1 1-1 0-1-1-1-1-1-1-1-1-1-1z" fill="currentColor"/></svg></button></span></div>
+<div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Bookmarks</span><span>Options</span><span>Directory</span><span>Window</span><span>Help</span></div>
+<div class="keys" hidden>Keys: <b>1-4</b> switch pages &nbsp;<b>/</b> find a resource &nbsp;<b>m</b> music &nbsp;<b>c</b> CRT effect &nbsp;<b>Esc</b> closes menus</div>
+<div class="toolbar" id="tbar">
+<button class="tb" id="back" disabled><svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back</button>
+<button class="tb" id="fwd" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Forward</button>
+<button class="tb" id="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+<button class="tb" id="reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg>Reload</button>
+<div class="sep"></div>
+<button class="tb" data-p="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>About me</button>
+<button class="tb" data-p="1"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8 8h8M8 12h8M8 16h8"/></svg>Projects</button>
+<button class="tb" data-p="2"><svg viewBox="0 0 24 24"><path d="M3 18c4 0 3-8 7-8s3 5 6 5 3-8 5-9"/><circle cx="19" cy="6" r="1.5"/></svg>Experience</button>
+<button class="tb" data-p="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7l-6 10M12 7l6 10M7 19h10"/></svg>Skills</button>
+</div>
+<div class="loc"><span>Location:</span><div id="url">https://dinnx.pages.dev/#about</div></div>
+<div id="view"></div>
+<div class="player">
+<button class="pb" id="prev"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+<button class="pb" id="play" style="min-width:70px"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Pause</span></button>
+<button class="pb" id="next"><svg viewBox="0 0 24 24"><path d="M19 4h-3v16h3zM4 4v16l11-8z"/></svg></button>
+<div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+<div class="np" id="np">now playing: -</div>
+<div class="songs"><span>songs:</span><span id="sgs" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+</div>
+<div class="status"><span id="st">Document: Done</span><span id="vis">your visit #0001</span><span id="clk">--:--</span><span class="fxwrap"><button id="fxb">FX</button><div class="fxpop" id="fxp" hidden><label><input type="checkbox" data-f="scan" checked>scanlines</label><label><input type="checkbox" data-f="noise" checked>tape noise</label><label><input type="checkbox" data-f="vignette" checked>dark edges</label><label><input type="checkbox" data-f="fringe" checked>colour fringe</label><label><input type="checkbox" data-f="wobble" checked>wobble</label><button id="fxoff">all off</button></div></span></div>
+</div>
+<button id="desk" hidden><span class="dk"></span>Wired Node</button>
+<div id="find"><span>find:</span><input id="fq" placeholder="search skills"><button class="sg" id="fx">Esc</button></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
