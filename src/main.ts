@@ -9,7 +9,7 @@ import { PLAYLIST, PROFILE } from './data'
 import { SKILLS_INDEX, routes } from './pages'
 import { Router } from './router'
 import { all, byId } from './utils'
-import { visitLabel } from './visits'
+import { initVisits, visitLabel } from './visits'
 
 const view = byId('view')
 const status = byId('st')
@@ -42,6 +42,7 @@ initFx()
 initWindowControls(() => player.stop())
 
 byId('vis').textContent = visitLabel()
+void initVisits()
 
 for (const b of tabs) b.onclick = () => router.open(Number(b.dataset.p))
 back.onclick = () => router.back()

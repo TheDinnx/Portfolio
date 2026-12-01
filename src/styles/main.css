@@ -1663,3 +1663,21 @@ body.fx-no-fringe .title {
     display: none;
   }
 }
+
+
+@media (pointer: coarse) {
+  .crt::before,
+  .crt::after {
+    inset: -200px 0;
+  }
+
+  .noise {
+    inset: -200px -60px;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 620px) {
+  .lens {
+    inset: -200px 0;
+  }
+}
