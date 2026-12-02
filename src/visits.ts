@@ -1,5 +1,5 @@
 const STORAGE_KEY = "dinnx:visits";
-const DIGITS = 4;
+const DIGITS = 5;
 
 interface Cached {
   day: string;
