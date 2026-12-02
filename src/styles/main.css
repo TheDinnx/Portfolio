@@ -1602,8 +1602,8 @@ body.fx-no-fringe .title {
   }
 
   .term {
-    padding: 14px;
-    font-size: 15px;
+    padding: 8px 12px;
+    font-size: 12px;
   }
 
   .ticker {
