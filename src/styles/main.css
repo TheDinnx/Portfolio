@@ -1278,13 +1278,25 @@ button.bd {
   background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6));
 }
 
+:root {
+  --fringe: -1px 0 1px rgba(255, 60, 140, 0.7), 1px 0 1px rgba(60, 200, 255, 0.65);
+}
+
+.crt {
+  text-shadow: var(--fringe);
+}
+
+body.fx-no-fringe {
+  text-shadow: none !important;
+}
+
 .crt::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 4px);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0 2px, transparent 2px 4px);
   animation: scan-flicker 6s infinite;
 }
 
@@ -1298,20 +1310,20 @@ button.bd {
 }
 
 .crt #view {
-  text-shadow: -0.8px 0 rgba(255, 60, 140, 0.5), 0.8px 0 rgba(60, 200, 255, 0.45);
+  text-shadow: var(--fringe);
   animation: wobble 11s steps(1) infinite;
 }
 
 .crt .ticker,
 .crt .term {
-  text-shadow: -0.6px 0 rgba(255, 60, 140, 0.3), 0.6px 0 rgba(60, 200, 255, 0.3);
+  text-shadow: var(--fringe);
 }
 
 .crt .toolbar,
 .crt .loc,
 .crt .player,
 .crt .title {
-  text-shadow: -0.6px 0 rgba(255, 77, 141, 0.35), 0.6px 0 rgba(77, 225, 255, 0.3);
+  text-shadow: var(--fringe);
 }
 
 body:not(.crt) .lens,
@@ -2899,37 +2911,4 @@ body.zoomed #win {
 
 body.zoomed * {
   text-shadow: none !important;
-}
-
-:root {
-  --scanLine: rgba(0, 0, 0, 0.26);
-  --fringeRed: rgba(255, 30, 80, 0.55);
-  --fringeBlue: rgba(0, 150, 255, 0.55);
-}
-
-body {
-  text-shadow: -1px 0 1px var(--fringeRed), 1px 0 1px var(--fringeBlue);
-}
-
-html::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 2147483647;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--scanLine) 0,
-    var(--scanLine) 2px,
-    transparent 2px,
-    transparent 4px
-  );
-}
-
-html.noCrt::after {
-  display: none;
-}
-
-html.noCrt body {
-  text-shadow: none;
 }
