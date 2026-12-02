@@ -183,7 +183,7 @@ export const tutorialFolders: TutorialFolder[] = [
   },
   {
     name: 'Reverse Engineering',
-    type: 'security',
+    type: 'reverse',
     items: [
       {
         title: 'Reverse Engineering for Beginners',
@@ -353,7 +353,7 @@ export const resourceGroups: ResourceGroup[] = [
   {
     key: 'disassemblers',
     name: 'Disassemblers and Decompilers',
-    type: 'security',
+    type: 'reverse',
     items: [
       {
         title: 'Ghidra',

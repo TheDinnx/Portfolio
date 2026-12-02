@@ -39,6 +39,7 @@ export type SkillType =
   | 'docs'
   | 'practice'
   | 'security'
+  | 'reverse'
 
 export interface SkillLeaf {
   name: string
