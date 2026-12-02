@@ -1,33 +1,48 @@
 const STORAGE_KEY = "dinnx:visits";
+const SENT_KEY = "dinnx:visits:sent";
 const DIGITS = 5;
-
-interface Cached {
-  day: string;
-  count: number;
-}
+const DWELL_MS = 3000;
+const startedAt = Date.now();
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function readCache(): Cached | null {
+function readStored(): number {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Cached;
-    return typeof parsed?.count === "number" ? parsed : null;
+    const parsed = Number(localStorage.getItem(STORAGE_KEY));
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
   } catch {
-    return null;
+    return 0;
   }
 }
 
-function writeCache(count: number): void {
+function writeStored(count: number): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ day: today(), count }));
+    localStorage.setItem(STORAGE_KEY, String(count));
   } catch {
     return;
   }
 }
+
+function alreadySent(): boolean {
+  try {
+    return localStorage.getItem(SENT_KEY) === today();
+  } catch {
+    return false;
+  }
+}
+
+function markSent(): void {
+  try {
+    localStorage.setItem(SENT_KEY, today());
+  } catch {
+    return;
+  }
+}
+
+let current = readStored();
+let armed = false;
 
 function format(count: number): string {
   return String(count).padStart(DIGITS, "0");
@@ -41,70 +56,66 @@ function boxes(count: number): string {
 }
 
 export function visitDigits(): string {
-  const cached = readCache();
-  return boxes(cached ? cached.count : 0);
+  return boxes(current);
 }
 
-export function visitLabel(...args: unknown[]): string {
-  const numeric = args.find((value) => typeof value === "number") as number | undefined;
-  const count = typeof numeric === "number" ? numeric : Number(visitDigits());
-  return `visits #${format(Number.isFinite(count) ? count : 0)}`;
+export function visitLabel(count: number = current): string {
+  return `visits #${format(count)}`;
 }
 
-export async function reportVisit(): Promise<number> {
-  const cached = readCache();
-  if (cached && cached.day === today()) return cached.count;
+function paint(): void {
+  const html = boxes(current);
+  document.querySelectorAll<HTMLElement>("[data-visits]").forEach((node) => {
+    node.innerHTML = html;
+  });
+  const digits = document.getElementById("dg");
+  if (digits) digits.innerHTML = html;
+  const label = document.getElementById("vis");
+  if (label) label.textContent = visitLabel();
+}
+
+async function request(method: "GET" | "POST"): Promise<number | null> {
   try {
     const response = await fetch("/api/visits", {
-      method: "POST",
+      method,
       credentials: "omit",
+      cache: "no-store",
       headers: { accept: "application/json" },
     });
-    if (!response.ok) return cached ? cached.count : 0;
+    if (!response.ok) return null;
     const data = (await response.json()) as { count?: number };
-    const count = typeof data.count === "number" ? data.count : cached ? cached.count : 0;
-    writeCache(count);
-    return count;
+    return typeof data.count === "number" ? data.count : null;
   } catch {
-    return cached ? cached.count : 0;
+    return null;
   }
 }
 
-function paint(count: number): void {
-  const text = boxes(count);
-  document.querySelectorAll<HTMLElement>("[data-visits]").forEach((node) => {
-    node.innerHTML = text;
-  });
-  const target = document.getElementById("dg");
-  if (target) target.innerHTML = text;
+async function sync(method: "GET" | "POST"): Promise<boolean> {
+  const count = await request(method);
+  if (count === null) return false;
+  current = count;
+  writeStored(count);
+  paint();
+  return true;
 }
 
-let armed = false;
+const SIGNALS = ["pointerdown", "keydown", "touchstart"] as const;
 
-export function armVisitCounter(): void {
+export function initVisits(): void {
   if (armed) return;
   armed = true;
-  const fire = (): void => {
-    window.removeEventListener("pointerdown", fire);
-    window.removeEventListener("keydown", fire);
-    window.removeEventListener("scroll", fire);
-    window.removeEventListener("touchstart", fire);
-    void reportVisit().then(paint);
+  void sync("GET");
+  if (alreadySent()) return;
+  const fire = (event: Event): void => {
+    if (!event.isTrusted) return;
+    SIGNALS.forEach((name) => window.removeEventListener(name, fire));
+    const wait = Math.max(0, DWELL_MS - (Date.now() - startedAt));
+    window.setTimeout(() => {
+      if (document.visibilityState !== "visible") return;
+      void sync("POST").then((ok) => {
+        if (ok) markSent();
+      });
+    }, wait);
   };
-  window.addEventListener("pointerdown", fire, { once: true, passive: true });
-  window.addEventListener("keydown", fire, { once: true });
-  window.addEventListener("scroll", fire, { once: true, passive: true });
-  window.addEventListener("touchstart", fire, { once: true, passive: true });
-}
-
-export function initVisits(..._args: unknown[]): void {
-  armVisitCounter();
-}
-
-if (typeof window !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", armVisitCounter, { once: true });
-  } else {
-    armVisitCounter();
-  }
+  SIGNALS.forEach((name) => window.addEventListener(name, fire, { passive: true }));
 }

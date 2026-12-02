@@ -924,7 +924,7 @@ button.bd {
   vertical-align: middle;
 }
 
-.digits i {
+.digits span {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -936,7 +936,7 @@ button.bd {
   font: normal 400 9px Silkscreen, monospace;
 }
 
-.digits i:last-child {
+.digits span:last-child {
   background: #16205a;
   color: #fff;
 }
@@ -2867,17 +2867,6 @@ body.booted #win {
   }
 }
 
-/* dinnx-digit-box */
-.digits { display: inline-flex; gap: 4px; vertical-align: middle; }
-.digits > span {
-  display: inline-block;
-  min-width: 1.15em;
-  padding: 0 3px;
-  text-align: center;
-  border: 1px solid currentColor;
-  background: rgba(255, 255, 255, 0.05);
-  line-height: 1.4;
-}
 
 @media (max-width: 720px) {
   .node {

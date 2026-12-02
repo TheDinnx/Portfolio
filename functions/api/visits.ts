@@ -15,6 +15,7 @@ const BOT_PATTERN =
 
 const START_AT = 26;
 const DAY_SECONDS = 86400;
+const MAX_PER_IP = 3;
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -30,17 +31,16 @@ function dayStamp(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-async function fingerprint(value: string): Promise<string> {
+async function hash(value: string, size = 8): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest))
-    .slice(0, 8)
+    .slice(0, size)
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
 }
 
 async function readCount(env: Env): Promise<number> {
-  const raw = await env.VISITS.get("count");
-  const parsed = Number(raw);
+  const parsed = Number(await env.VISITS.get("count"));
   return Number.isFinite(parsed) && parsed > 0 ? parsed : START_AT;
 }
 
@@ -56,26 +56,40 @@ function looksLikeBrowser(request: Request): boolean {
   return true;
 }
 
+function fromOwnSite(request: Request): boolean {
+  if (request.headers.get("sec-fetch-site") !== "same-origin") return false;
+  try {
+    const origin = new URL(request.headers.get("origin") ?? "");
+    return origin.host === new URL(request.url).host;
+  } catch {
+    return false;
+  }
+}
+
 export const onRequestGet = async ({ env }: Context): Promise<Response> => {
   return json({ ok: true, count: await readCount(env) });
 };
 
 export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
-  if (!looksLikeBrowser(request)) {
+  const address = request.headers.get("cf-connecting-ip") ?? "";
+  if (!address || !looksLikeBrowser(request) || !fromOwnSite(request)) {
     return json({ ok: false, counted: false, count: await readCount(env) });
   }
 
-  const address = request.headers.get("cf-connecting-ip") ?? "";
   const agent = request.headers.get("user-agent") ?? "";
-  const seenKey = `seen:${dayStamp()}:${await fingerprint(`${address}|${agent}`)}`;
+  const ipKey = `ip:${dayStamp()}:${await hash(address)}`;
+  const agentId = await hash(agent, 6);
+  const known = ((await env.VISITS.get(ipKey)) ?? "").split(",").filter(Boolean);
 
-  if (await env.VISITS.get(seenKey)) {
+  if (known.includes(agentId) || known.length >= MAX_PER_IP) {
     return json({ ok: true, counted: false, count: await readCount(env) });
   }
 
+  known.push(agentId);
+  await env.VISITS.put(ipKey, known.join(","), { expirationTtl: DAY_SECONDS * 2 });
+
   const next = (await readCount(env)) + 1;
   await env.VISITS.put("count", String(next));
-  await env.VISITS.put(seenKey, "1", { expirationTtl: DAY_SECONDS * 2 });
 
   return json({ ok: true, counted: true, count: next });
 };
