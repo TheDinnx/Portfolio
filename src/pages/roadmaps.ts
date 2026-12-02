@@ -78,6 +78,34 @@ function metaHtml(r: Roadmap): string {
   return `<span class="lv ${r.level}">${r.level}</span><span>~${r.weeks} weeks</span><span>${r.steps.length} steps</span><span>${topics} topics</span><span>${esc(r.category)}</span>`
 }
 
+const DIR_TEXT: Record<string, string> = {
+  web: 'Interfaces and the web platform.',
+  backend: 'Servers, APIs and application logic.',
+  data: 'Storing, querying and moving information.',
+  ops: 'Shipping and running software.',
+  security: 'Attack, defend and understand.',
+  core: 'The foundations under everything.'
+}
+
+function indexHtml(): string {
+  const done = readDone()
+  let n = 0
+  return CATEGORIES.map(([key, label]) => {
+    const cards = roadmapList
+      .filter((r) => r.category === key)
+      .map((r) => {
+        const total = r.steps.reduce((sum, st) => sum + st.topics.length, 0)
+        const got = Object.keys(done).filter((k) => k.startsWith(`${r.id}:`)).length
+        const pct = total ? Math.min(100, (got / total) * 100) : 0
+        return `<button class="rcard" type="button" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><small>${r.steps.length} steps, ${got} / ${total} topics done</small><i class="rbar"><u style="width:${pct.toFixed(1)}%"></u></i></button>`
+      })
+      .join('')
+    if (!cards) return ''
+    const dir = label.replace(/\s+/g, '-')
+    return `<section class="rdir" style="--i:${n++}"><h2><span class="dtag">[DIR]</span>${esc(dir)}/</h2><p>${esc(DIR_TEXT[key] ?? '')}</p><div class="rcards">${cards}</div></section>`
+  }).join('')
+}
+
 function render(): string {
   const first = readLast()
   const cats = ['all', ...CATEGORIES.map(([k]) => k)]
@@ -88,7 +116,7 @@ function render(): string {
     .join('')
   return (
     head('Roadmaps', `${roadmapList.length} paths. pick one, open each step and tick what you have learned.`) +
-    `<div class="rmcats" id="rmc">${cats}</div><div class="rmbar"><div class="drop"><button class="sg" id="rmb" type="button">roadmap: <span id="rmt">${esc(first.name)}</span> &#9662;</button><div class="pop" id="rmp" hidden>${optionsHtml(first)}</div></div><div class="prog"><i id="pf"></i><span id="pt"></span></div><span class="sep2"></span><div class="rmcats" id="rms" style="margin:0">${status}</div></div><div class="rmbar"><button class="sg" id="rnx" type="button">next up</button><button class="sg" id="rop" type="button">open all</button><button class="sg" id="rcl" type="button">close all</button><button class="sg" id="rrd" type="button">random path</button><button class="sg" id="rst" type="button">reset</button></div><div class="rmmeta" id="rmm">${metaHtml(first)}</div><p class="rmdesc" id="rmd">${esc(first.description)}</p><div class="tree" id="tree">${treeHtml(first)}</div>`
+    `<div id="rmindex">${indexHtml()}</div><div id="rmdetail" hidden><div class="rmbar"><button class="sg" id="rmback" type="button">&larr; all roadmaps</button></div><div class="rmcats" id="rmc">${cats}</div><div class="rmbar"><div class="drop"><button class="sg" id="rmb" type="button">roadmap: <span id="rmt">${esc(first.name)}</span> &#9662;</button><div class="pop" id="rmp" hidden>${optionsHtml(first)}</div></div><div class="prog"><i id="pf"></i><span id="pt"></span></div><span class="sep2"></span><div class="rmcats" id="rms" style="margin:0">${status}</div></div><div class="rmbar"><button class="sg" id="rnx" type="button">next up</button><button class="sg" id="rop" type="button">open all</button><button class="sg" id="rcl" type="button">close all</button><button class="sg" id="rrd" type="button">random path</button><button class="sg" id="rst" type="button">reset</button></div><div class="rmmeta" id="rmm">${metaHtml(first)}</div><p class="rmdesc" id="rmd">${esc(first.description)}</p><div class="tree" id="tree">${treeHtml(first)}</div></div>`
   )
 }
 
@@ -105,7 +133,10 @@ function mount(root: HTMLElement): () => void {
   const collapse = root.querySelector<HTMLButtonElement>('#rcl')
   const random = root.querySelector<HTMLButtonElement>('#rrd')
   const reset = root.querySelector<HTMLButtonElement>('#rst')
-  if (!tree || !bar || !text || !desc || !meta || !label || !pop || !next || !expand || !collapse || !random || !reset) {
+  const index = root.querySelector<HTMLElement>('#rmindex')
+  const wrap = root.querySelector<HTMLElement>('#rmdetail')
+  const back = root.querySelector<HTMLButtonElement>('#rmback')
+  if (!tree || !bar || !text || !desc || !meta || !label || !pop || !next || !expand || !collapse || !random || !reset || !index || !wrap || !back) {
     return () => {}
   }
 
@@ -248,6 +279,25 @@ function mount(root: HTMLElement): () => void {
     refresh()
     applyStatus()
   }
+
+  const showIndex = (): void => {
+    index.innerHTML = indexHtml()
+    index.hidden = false
+    wrap.hidden = true
+  }
+
+  const openRoad = (id: string): void => {
+    show(id)
+    index.hidden = true
+    wrap.hidden = false
+    wrap.scrollIntoView({ block: 'start' })
+  }
+
+  index.onclick = (e) => {
+    const card = (e.target as HTMLElement).closest<HTMLButtonElement>('.rcard')
+    if (card?.dataset.id) openRoad(card.dataset.id)
+  }
+  back.onclick = showIndex
 
   const dropdown = bindDropdown(root, 'rmb', 'rmp', 'rmt', show)
 
