@@ -1,6 +1,7 @@
+import { RESOURCE_EXTRA } from '../resourceExtra'
 import type { SkillType } from '../types'
 
-export const ICONS: Record<SkillType, string> = {
+const ICONSBase: Record<SkillType, string> = {
   frontend: '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5M13.5 5l-3 14"/>',
   languages: '<path d="M4 6l6 6-6 6M12 18h8"/>',
   backend:
@@ -19,3 +20,10 @@ export const ICONS: Record<SkillType, string> = {
   network:
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'
 }
+
+export const ICONS: typeof RESOURCE_EXTRA = Object.fromEntries(
+  [...new Set([...Object.keys(ICONSBase), ...Object.keys(RESOURCE_EXTRA)])].map((key) => [
+    key,
+    [...((ICONSBase as typeof RESOURCE_EXTRA)[key] ?? []), ...(RESOURCE_EXTRA[key] ?? [])]
+  ])
+)
