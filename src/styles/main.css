@@ -2900,3 +2900,36 @@ body.zoomed #win {
 body.zoomed * {
   text-shadow: none !important;
 }
+
+:root {
+  --scanLine: rgba(0, 0, 0, 0.26);
+  --fringeRed: rgba(255, 30, 80, 0.55);
+  --fringeBlue: rgba(0, 150, 255, 0.55);
+}
+
+body {
+  text-shadow: -1px 0 1px var(--fringeRed), 1px 0 1px var(--fringeBlue);
+}
+
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--scanLine) 0,
+    var(--scanLine) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+html.noCrt::after {
+  display: none;
+}
+
+html.noCrt body {
+  text-shadow: none;
+}
