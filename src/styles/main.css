@@ -2878,3 +2878,17 @@ body.booted #win {
   background: rgba(255, 255, 255, 0.05);
   line-height: 1.4;
 }
+
+@media (max-width: 720px) {
+  .node {
+    width: 116px;
+  }
+
+  .node b {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
