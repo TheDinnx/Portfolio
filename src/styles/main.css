@@ -276,7 +276,7 @@ blockquote {
   align-items: center;
   gap: 8px;
   padding: 10px;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   background: none;
   border: 0;
   color: #fff;
