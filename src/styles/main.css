@@ -2909,6 +2909,41 @@ body.zoomed #win {
   filter: none;
 }
 
-body.zoomed * {
-  text-shadow: none !important;
+:root {
+  --vvs: 1;
+}
+
+body.zoomed {
+  --fringe: calc(-1px / var(--vvs)) 0 calc(1px / var(--vvs)) rgba(255, 60, 140, 0.7),
+    calc(1px / var(--vvs)) 0 calc(1px / var(--vvs)) rgba(60, 200, 255, 0.65);
+}
+
+#zoomFx {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  transform-origin: 0 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0 2px, transparent 2px 4px);
+}
+
+#zoomFx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6));
+}
+
+body.zoomed.crt #zoomFx {
+  display: block;
+}
+
+body.fx-no-scan #zoomFx {
+  background: none;
+}
+
+body.fx-no-vignette #zoomFx::before {
+  display: none;
 }
