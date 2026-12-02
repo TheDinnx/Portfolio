@@ -38,6 +38,12 @@ export function visitDigits(): string {
   return format(cached ? cached.count : 0);
 }
 
+export function visitLabel(...args: unknown[]): string {
+  const numeric = args.find((value) => typeof value === "number") as number | undefined;
+  const count = typeof numeric === "number" ? numeric : Number(visitDigits());
+  return `visits #${format(Number.isFinite(count) ? count : 0)}`;
+}
+
 export async function reportVisit(): Promise<number> {
   const cached = readCache();
   if (cached && cached.day === today()) return cached.count;
@@ -82,6 +88,10 @@ export function armVisitCounter(): void {
   window.addEventListener("keydown", fire, { once: true });
   window.addEventListener("scroll", fire, { once: true, passive: true });
   window.addEventListener("touchstart", fire, { once: true, passive: true });
+}
+
+export function initVisits(..._args: unknown[]): void {
+  armVisitCounter();
 }
 
 if (typeof window !== "undefined") {
