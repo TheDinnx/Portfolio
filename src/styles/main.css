@@ -1611,26 +1611,47 @@ body.fx-no-fringe .title {
   }
 
   .menu {
-    flex-wrap: nowrap;
-    gap: 2px 7px;
-    padding: 5px 6px 1px;
-    overflow: hidden;
-    font-size: 10.5px;
-    white-space: nowrap;
+    display: none;
   }
 
   .keys {
     display: none;
   }
 
+  .title {
+    font-size: 11px;
+  }
+
+  .toolbar {
+    gap: 3px;
+    padding: 5px;
+  }
+
   .tb {
-    width: calc(25% - 5px);
+    flex: 0 0 auto;
     min-width: 0;
-    padding: 0 4px;
+    height: 40px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .tb svg {
+    width: 15px;
+    height: 15px;
   }
 
   .sep {
-    display: none;
+    margin: 0 1px;
+  }
+
+  .loc {
+    gap: 6px;
+    padding: 2px 6px 6px;
+    font-size: 11px;
+  }
+
+  .loc div {
+    font-size: 11px;
   }
 
   #vis {
