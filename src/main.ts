@@ -5,6 +5,7 @@ import { initBurst } from './components/burst'
 import { initStatusLink } from './components/statusLink'
 import { initFind } from './components/find'
 import { initFx, toggleCrt } from './components/fx'
+import { initZoomGuard } from './components/zoomGuard'
 import { initPlayer } from './components/player'
 import { initWindowControls } from './components/windowControls'
 import { PLAYLIST, PROFILE } from './data'
@@ -85,6 +86,7 @@ initStars()
 initBackgroundScale()
 initClock()
 initFx()
+initZoomGuard()
 initWindowControls(() => player.stop())
 
 byId('vis').textContent = visitLabel()

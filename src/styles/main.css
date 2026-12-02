@@ -2876,3 +2876,27 @@ body.booted #win {
     overflow-wrap: anywhere;
   }
 }
+
+body.zoomed .noise,
+body.zoomed .lens,
+body.zoomed .roll,
+body.zoomed .tear,
+body.zoomed #stars,
+body.zoomed::before,
+body.zoomed::after {
+  display: none;
+}
+
+body.zoomed .sky,
+body.zoomed #view {
+  animation: none;
+}
+
+body.zoomed #win {
+  box-shadow: 0 0 0 1px #000;
+  filter: none;
+}
+
+body.zoomed * {
+  text-shadow: none !important;
+}
