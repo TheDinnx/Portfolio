@@ -183,29 +183,8 @@ blockquote {
   animation: tear 7s steps(1) infinite;
 }
 
-.osd {
-  display: none;
-  position: fixed;
-  z-index: 101;
-  pointer-events: none;
-  color: #fff;
-  font: 400 26px/1 var(--pixel);
-  letter-spacing: 0.08em;
-  text-shadow:
-    0 0 7px rgba(255, 255, 255, 0.8),
-    2px 0 rgba(255, 0, 90, 0.7),
-    -2px 0 rgba(0, 200, 255, 0.6);
-}
 
-.osd-tl {
-  left: 16px;
-  top: 14px;
-}
 
-.osd-bl {
-  left: 16px;
-  bottom: 14px;
-}
 
 #win {
   position: relative;
@@ -1565,12 +1544,6 @@ body.fx-no-fringe .title {
   }
 }
 
-@media (min-width: 1240px) {
-  .osd {
-    display: block;
-  }
-}
-
 @media (max-width: 900px) {
   .player {
     flex-wrap: wrap;
@@ -2295,6 +2268,8 @@ body.booted #win {
 }
 
 .rip.ring {
+  translate: -50% -50%;
+  box-sizing: border-box;
   background: none;
   mix-blend-mode: normal;
   border: 2px solid var(--cyan);

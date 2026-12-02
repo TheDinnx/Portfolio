@@ -9,12 +9,12 @@ function spawn(el: HTMLElement, x: number, y: number): void {
   const target = host(el)
   const rect = target.getBoundingClientRect()
   const ring = target.classList.contains('orb')
-  const size = ring ? rect.width : Math.max(rect.width, rect.height) * 2
+  const size = ring ? target.offsetWidth : Math.max(rect.width, rect.height) * 2
   const dot = document.createElement('span')
   dot.className = ring ? 'rip ring' : 'rip'
   dot.style.width = dot.style.height = `${size}px`
-  dot.style.left = ring ? '0px' : `${x - rect.left - size / 2}px`
-  dot.style.top = ring ? '0px' : `${y - rect.top - size / 2}px`
+  dot.style.left = ring ? '50%' : `${x - rect.left - size / 2}px`
+  dot.style.top = ring ? '50%' : `${y - rect.top - size / 2}px`
   target.classList.add('rip-host')
   target.appendChild(dot)
   dot.addEventListener('animationend', () => {
