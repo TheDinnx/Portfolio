@@ -33,9 +33,16 @@ function format(count: number): string {
   return String(count).padStart(DIGITS, "0");
 }
 
+function boxes(count: number): string {
+  return format(count)
+    .split("")
+    .map((digit) => `<span>${digit}</span>`)
+    .join("");
+}
+
 export function visitDigits(): string {
   const cached = readCache();
-  return format(cached ? cached.count : 0);
+  return boxes(cached ? cached.count : 0);
 }
 
 export function visitLabel(...args: unknown[]): string {
@@ -64,12 +71,12 @@ export async function reportVisit(): Promise<number> {
 }
 
 function paint(count: number): void {
-  const text = format(count);
+  const text = boxes(count);
   document.querySelectorAll<HTMLElement>("[data-visits]").forEach((node) => {
-    node.textContent = text;
+    node.innerHTML = text;
   });
   const target = document.getElementById("dg");
-  if (target) target.textContent = text;
+  if (target) target.innerHTML = text;
 }
 
 let armed = false;

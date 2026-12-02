@@ -2859,3 +2859,15 @@ body.booted #win {
     animation: none;
   }
 }
+
+/* dinnx-digit-box */
+.digits { display: inline-flex; gap: 4px; vertical-align: middle; }
+.digits > span {
+  display: inline-block;
+  min-width: 1.15em;
+  padding: 0 3px;
+  text-align: center;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.05);
+  line-height: 1.4;
+}
