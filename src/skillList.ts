@@ -1,3 +1,5 @@
+import { EXTRA_TREE } from './skillExtra'
+
 export interface SkillLeafData {
   name: string
   url: string
@@ -838,7 +840,7 @@ export const SKILL_TREE: Record<string, SkillFolderData[]> = {
 }
 
 export function skillGroups(key: string): SkillFolderData[] {
-  return SKILL_TREE[key] ?? []
+  return [...(SKILL_TREE[key] ?? []), ...(EXTRA_TREE[key] ?? [])]
 }
 
 export function skillNames(key: string): string[] {
@@ -846,5 +848,5 @@ export function skillNames(key: string): string[] {
 }
 
 export const SKILL_URLS: Record<string, string> = Object.fromEntries(
-  Object.values(SKILL_TREE).flatMap((fs) => fs.flatMap((f) => f.items.map((i) => [i.name, i.url] as const)))
+  [...Object.values(SKILL_TREE), ...Object.values(EXTRA_TREE)].flatMap((fs) => fs.flatMap((f) => f.items.map((i) => [i.name, i.url] as const)))
 )

@@ -44,6 +44,7 @@ function rows(): string {
     ['databases', skillsOf('databases')],
     ['devops', skillsOf('devops')],
     ['tools', skillsOf('tools')],
+    ['network', skillsOf('network')],
     ['status', esc(p.openToWork)]
   ]
   return entries.map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join('')

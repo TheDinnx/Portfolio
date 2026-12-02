@@ -36,6 +36,7 @@ export type SkillType =
   | 'databases'
   | 'devops'
   | 'tools'
+  | 'network'
   | 'docs'
   | 'practice'
   | 'security'

@@ -101,6 +101,15 @@ export const SKILLS: SkillCategory[] = [
     items: skillNames('tools'),
     groups: skillGroups('tools'),
     type: 'tools'
+  },
+  {
+    category: 'Networking',
+    short: 'NETWORK',
+    description:
+      'How data moves between machines: TCP/IP, DNS, HTTP, TLS and sockets, with the protocol specs, system calls and tools behind them.',
+    items: skillNames('network'),
+    groups: skillGroups('network'),
+    type: 'network'
   }
 ]
 
