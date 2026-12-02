@@ -1682,9 +1682,16 @@ body.fx-no-fringe .title {
     --h: 9px;
   }
 
+  .node {
+    width: 116px;
+  }
+
   .node b {
-    font-size: 13px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .orb svg {
