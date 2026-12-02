@@ -1,53 +1,20 @@
-import { ICONS } from '../components/icons'
+import { drawMap, mapHtml, reveal, treeHtml } from '../components/planets'
 import { SKILLS } from '../data'
-import type { Route, SkillCategory } from '../types'
+import type { Route } from '../types'
 import { all, esc } from '../utils'
 import { head } from './layout'
 
-const RX = 33
-const RY = 33
-
-function ringLinks(n: number): Array<readonly [number, number, boolean]> {
-  const out: Array<readonly [number, number, boolean]> = []
-  for (let i = 0; i < n; i++) out.push([i, (i + 1) % n, false])
-  for (let i = 0; i < n; i++) out.push([i, (i + 2) % n, true])
-  return out
-}
-
-const LINKS = ringLinks(SKILLS.length)
-
-function node(s: SkillCategory, i: number): string {
-  const a = ((-90 + (360 / SKILLS.length) * i) * Math.PI) / 180
-  const x = (50 + RX * Math.cos(a)).toFixed(2)
-  const y = (50 + RY * Math.sin(a)).toFixed(2)
-  const search = esc(`${s.category} ${s.items.join(' ')}`.toLowerCase())
-  return `<button class="node" type="button" style="left:${x}%;top:${y}%" data-i="${i}" data-s="${search}"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.type]}</svg><i class="orbit"></i></span><b>${esc(s.short)}</b><small>${s.groups.length} branches</small></button>`
-}
-
 function render(): string {
+  const nodes = SKILLS.map((s) => ({
+    label: s.short,
+    type: s.type,
+    sub: `${s.groups.length} branches`,
+    search: `${s.category} ${s.items.join(' ')}`.toLowerCase()
+  }))
   return (
     head('Skills', 'tools and technologies i work with. tap a planet or search.') +
-    `<div class="skfind"><input id="sq" type="search" placeholder="search skills: react, docker, redis..." autocomplete="off" spellcheck="false" aria-label="search skills"><button class="sg" id="sqc" type="button">clear</button><span class="cnt" id="sqn"></span></div><div class="skres" id="skr" hidden></div><div class="map" id="map"><svg class="lines" aria-hidden="true"></svg><i class="hub"></i><div class="nodes">${SKILLS.map(node).join('')}</div></div><div class="detail" id="detail" hidden></div>`
+    `<div class="skfind"><input id="sq" type="search" placeholder="search skills: react, docker, redis..." autocomplete="off" spellcheck="false" aria-label="search skills"><button class="sg" id="sqc" type="button">clear</button><span class="cnt" id="sqn"></span></div><div class="skres" id="skr" hidden></div>${mapHtml(nodes)}<div class="detail" id="detail" hidden></div>`
   )
-}
-
-function draw(map: HTMLElement): void {
-  const svg = map.querySelector<SVGSVGElement>('svg.lines')
-  if (!svg) return
-  const box = map.getBoundingClientRect()
-  const pts = all<HTMLElement>('.orb', map).map((o) => {
-    if (!o.offsetParent) return null
-    const r = o.getBoundingClientRect()
-    return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2] as const
-  })
-  svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`)
-  svg.innerHTML = LINKS.map(([a, b, chord]) => {
-    const p = pts[a]
-    const q = pts[b]
-    return p && q
-      ? `<line class="${chord ? 'ch' : 'rg'}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`
-      : ''
-  }).join('')
 }
 
 function mount(root: HTMLElement): () => void {
@@ -70,22 +37,12 @@ function mount(root: HTMLElement): () => void {
       return
     }
     const s = SKILLS[open]
-    const folders = s.groups
-      .map((g) => {
-        const leaves = g.items
-          .map((x) => {
-            const cls = mark && x.name.toLowerCase() === mark ? 'sleaf mark' : 'sleaf'
-            return `<div class="${cls}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a><small>&middot; ${esc(x.desc)}</small></div>`
-          })
-          .join('')
-        return `<div class="sfold"><h4>${esc(g.name)}/</h4><div class="sbranch">${leaves}</div></div>`
-      })
-      .join('')
-    detail.innerHTML = `<h3 class="sroot"><i>+</i>/${esc(s.short.toLowerCase())}</h3><p class="sdesc">${esc(s.description)}</p><div class="stree">${folders}</div>`
-    let step = 0
-    for (const el of all<HTMLElement>('.sroot, .sdesc, .sfold, .sleaf', detail)) {
-      el.style.setProperty('--i', String(Math.min(step++, 70)))
-    }
+    const folders = s.groups.map((g) => ({
+      name: g.name,
+      leaves: g.items.map((x) => ({ name: x.name, url: x.url, desc: x.desc }))
+    }))
+    detail.innerHTML = treeHtml(s.short.toLowerCase(), s.description, folders, mark)
+    reveal(detail)
     detail.hidden = false
     const target = detail.querySelector<HTMLElement>('.sleaf.mark') ?? detail
     target.scrollIntoView({ block: mark ? 'center' : 'nearest', behavior: 'smooth' })
@@ -160,9 +117,9 @@ function mount(root: HTMLElement): () => void {
   }
   document.addEventListener('keydown', onKey)
 
-  const observer = new ResizeObserver(() => draw(map))
+  const observer = new ResizeObserver(() => drawMap(map))
   observer.observe(map)
-  requestAnimationFrame(() => draw(map))
+  requestAnimationFrame(() => drawMap(map))
 
   return () => {
     document.removeEventListener('keydown', onKey)
