@@ -84,7 +84,7 @@ A few decisions that are worth explaining:
 
 **Audio starts paused.** Browsers block autoplay and fighting that is a waste of a Tuesday. One `Audio` element, three tracks, and it moves to the next song when one ends.
 
-**The visit counter lives in Cloudflare KV.** The first load of every browser session adds one, later loads in the same tab only read the total, and the status bar and the about page both show that same number.
+**The visit counter lives in Cloudflare KV.** A browser counts once a day per network, only after real interaction, and bots and scripts are ignored.
 
 ## Deploy
 

@@ -1,30 +1,81 @@
-interface KvStore {
-  get(key: string): Promise<string | null>
-  put(key: string, value: string): Promise<void>
+interface Env {
+  VISITS: {
+    get(key: string): Promise<string | null>;
+    put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  };
 }
 
 interface Context {
-  env: { VISITS?: KvStore }
+  request: Request;
+  env: Env;
 }
 
-const headers = { 'content-type': 'application/json', 'cache-control': 'no-store' }
+const BOT_PATTERN =
+  /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|curl|wget|httpclient|python-requests|aiohttp|axios|node-fetch|undici|go-http|okhttp|java\/|scrapy|facebookexternalhit|embedly|preview|monitor|uptime|pingdom|statuscake|ahrefs|semrush|mj12|dotbot|bingpreview|yandex|baidu|duckduck|applebot|gptbot|chatgpt|claude|ccbot|perplexity|bytespider|petalbot|amazonbot|googlebot|bingbot/i;
 
-function reply(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers })
+const START_AT = 26;
+const DAY_SECONDS = 86400;
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store, no-cache, must-revalidate",
+    },
+  });
 }
 
-async function readCount(store: KvStore): Promise<number> {
-  return parseInt((await store.get('count')) ?? '', 10) || 0
+function dayStamp(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
-export async function onRequestGet({ env }: Context): Promise<Response> {
-  if (!env.VISITS) return reply({ error: 'storage not configured' }, 503)
-  return reply({ count: await readCount(env.VISITS) })
+async function fingerprint(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest))
+    .slice(0, 8)
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
 }
 
-export async function onRequestPost({ env }: Context): Promise<Response> {
-  if (!env.VISITS) return reply({ error: 'storage not configured' }, 503)
-  const count = (await readCount(env.VISITS)) + 1
-  await env.VISITS.put('count', String(count))
-  return reply({ count })
+async function readCount(env: Env): Promise<number> {
+  const raw = await env.VISITS.get("count");
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : START_AT;
 }
+
+function looksLikeBrowser(request: Request): boolean {
+  const agent = request.headers.get("user-agent") ?? "";
+  const language = request.headers.get("accept-language") ?? "";
+  const mode = request.headers.get("sec-fetch-mode") ?? "";
+  const dest = request.headers.get("sec-fetch-dest") ?? "";
+  if (agent.length < 20 || BOT_PATTERN.test(agent)) return false;
+  if (language.length === 0) return false;
+  if (mode !== "cors" && mode !== "same-origin") return false;
+  if (dest !== "empty") return false;
+  return true;
+}
+
+export const onRequestGet = async ({ env }: Context): Promise<Response> => {
+  return json({ ok: true, count: await readCount(env) });
+};
+
+export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
+  if (!looksLikeBrowser(request)) {
+    return json({ ok: false, counted: false, count: await readCount(env) });
+  }
+
+  const address = request.headers.get("cf-connecting-ip") ?? "";
+  const agent = request.headers.get("user-agent") ?? "";
+  const seenKey = `seen:${dayStamp()}:${await fingerprint(`${address}|${agent}`)}`;
+
+  if (await env.VISITS.get(seenKey)) {
+    return json({ ok: true, counted: false, count: await readCount(env) });
+  }
+
+  const next = (await readCount(env)) + 1;
+  await env.VISITS.put("count", String(next));
+  await env.VISITS.put(seenKey, "1", { expirationTtl: DAY_SECONDS * 2 });
+
+  return json({ ok: true, counted: true, count: next });
+};

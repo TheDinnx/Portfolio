@@ -1,72 +1,93 @@
-import { pad } from './utils'
+const STORAGE_KEY = "dinnx:visits";
+const DIGITS = 4;
 
-const storageKey = 'visitCount'
-const sessionKey = 'visitCounted'
+interface Cached {
+  day: string;
+  count: number;
+}
 
-function readStored(): number {
+function today(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function readCache(): Cached | null {
   try {
-    return parseInt(localStorage.getItem(storageKey) ?? '', 10) || 0
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Cached;
+    return typeof parsed?.count === "number" ? parsed : null;
   } catch {
-    return 0
+    return null;
   }
 }
 
-function store(value: number): void {
+function writeCache(count: number): void {
   try {
-    localStorage.setItem(storageKey, String(value))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ day: today(), count }));
   } catch {
-    return
+    return;
   }
 }
 
-function counted(): boolean {
-  try {
-    return sessionStorage.getItem(sessionKey) === '1'
-  } catch {
-    return false
-  }
-}
-
-function markCounted(): void {
-  try {
-    sessionStorage.setItem(sessionKey, '1')
-  } catch {
-    return
-  }
-}
-
-let current = readStored() || 1
-
-export function visitLabel(): string {
-  return `visits #${pad(current, 4)}`
+function format(count: number): string {
+  return String(count).padStart(DIGITS, "0");
 }
 
 export function visitDigits(): string {
-  return pad(current, 5)
-    .split('')
-    .map((d) => `<i>${d}</i>`)
-    .join('')
+  const cached = readCache();
+  return format(cached ? cached.count : 0);
 }
 
-function paint(): void {
-  const label = document.getElementById('vis')
-  if (label) label.textContent = visitLabel()
-  const digits = document.getElementById('dg')
-  if (digits) digits.innerHTML = visitDigits()
-}
-
-export async function initVisits(): Promise<void> {
-  const first = !counted()
+export async function reportVisit(): Promise<number> {
+  const cached = readCache();
+  if (cached && cached.day === today()) return cached.count;
   try {
-    const res = await fetch('/api/visits', { method: first ? 'POST' : 'GET', cache: 'no-store' })
-    if (!res.ok) return
-    const data = (await res.json()) as { count?: number }
-    if (typeof data.count !== 'number' || data.count < 1) return
-    if (first) markCounted()
-    current = data.count
-    store(current)
-    paint()
+    const response = await fetch("/api/visits", {
+      method: "POST",
+      credentials: "omit",
+      headers: { accept: "application/json" },
+    });
+    if (!response.ok) return cached ? cached.count : 0;
+    const data = (await response.json()) as { count?: number };
+    const count = typeof data.count === "number" ? data.count : cached ? cached.count : 0;
+    writeCache(count);
+    return count;
   } catch {
-    return
+    return cached ? cached.count : 0;
+  }
+}
+
+function paint(count: number): void {
+  const text = format(count);
+  document.querySelectorAll<HTMLElement>("[data-visits]").forEach((node) => {
+    node.textContent = text;
+  });
+  const target = document.getElementById("dg");
+  if (target) target.textContent = text;
+}
+
+let armed = false;
+
+export function armVisitCounter(): void {
+  if (armed) return;
+  armed = true;
+  const fire = (): void => {
+    window.removeEventListener("pointerdown", fire);
+    window.removeEventListener("keydown", fire);
+    window.removeEventListener("scroll", fire);
+    window.removeEventListener("touchstart", fire);
+    void reportVisit().then(paint);
+  };
+  window.addEventListener("pointerdown", fire, { once: true, passive: true });
+  window.addEventListener("keydown", fire, { once: true });
+  window.addEventListener("scroll", fire, { once: true, passive: true });
+  window.addEventListener("touchstart", fire, { once: true, passive: true });
+}
+
+if (typeof window !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", armVisitCounter, { once: true });
+  } else {
+    armVisitCounter();
   }
 }
