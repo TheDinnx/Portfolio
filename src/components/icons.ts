@@ -12,7 +12,7 @@ export const ICONS: Record<SkillType, string> = {
     '<path d="M12 3l9 4.5-9 4.5L3 7.5 12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>',
   docs: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v14H6.5A1.5 1.5 0 0 0 5 18.5v-14z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H18v-3M10 3v6l2-1.5L14 9V3"/>',
   practice:
-    '<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="M11 13L20 4M16 4h4v4"/>',
+    '<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',
   reverse:
     '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
   security: '<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
