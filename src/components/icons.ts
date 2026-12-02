@@ -24,6 +24,6 @@ const ICONSBase: Record<SkillType, string> = {
 export const ICONS: typeof RESOURCE_EXTRA = Object.fromEntries(
   [...new Set([...Object.keys(ICONSBase), ...Object.keys(RESOURCE_EXTRA)])].map((key) => [
     key,
-    [...((ICONSBase as typeof RESOURCE_EXTRA)[key] ?? []), ...(RESOURCE_EXTRA[key] ?? [])]
+    [...((ICONSBase as unknown as typeof RESOURCE_EXTRA)[key] ?? []), ...(RESOURCE_EXTRA[key] ?? [])]
   ])
 )
