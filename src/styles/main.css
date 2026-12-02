@@ -1830,7 +1830,15 @@ body.fx-no-fringe .title {
 }
 
 .orbit {
+  animation: none;
+}
+
+.node.on .orbit {
   animation: orbit-spin 9s linear infinite;
+}
+
+.node.on .orb svg {
+  animation: ficon-bob 0.9s ease-in-out infinite;
 }
 
 .rmbar {
