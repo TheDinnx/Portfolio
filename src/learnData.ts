@@ -1,3 +1,4 @@
+import { RESOURCE_EXTRA } from './resourceExtra'
 import type { ResourceGroup, TutorialFolder } from './types'
 
 export const tutorialFolders: TutorialFolder[] = [
@@ -225,7 +226,7 @@ export const tutorialFolders: TutorialFolder[] = [
   }
 ]
 
-export const resourceGroups: ResourceGroup[] = [
+const resourceGroupsBase: ResourceGroup[] = [
   {
     key: 'docs',
     name: 'Docs',
@@ -406,3 +407,8 @@ export const resourceGroups: ResourceGroup[] = [
     ]
   }
 ]
+
+export const resourceGroups: typeof resourceGroupsBase = resourceGroupsBase.map((g) => ({
+  ...g,
+  items: [...g.items, ...(RESOURCE_EXTRA[g.key] ?? [])]
+}))
