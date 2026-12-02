@@ -21,9 +21,10 @@ const ICONSBase: Record<SkillType, string> = {
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'
 }
 
-export const ICONS: typeof RESOURCE_EXTRA = Object.fromEntries(
-  [...new Set([...Object.keys(ICONSBase), ...Object.keys(RESOURCE_EXTRA)])].map((key) => [
-    key,
-    [...((ICONSBase as unknown as typeof RESOURCE_EXTRA)[key] ?? []), ...(RESOURCE_EXTRA[key] ?? [])]
-  ])
+const EXTRA_ICONS: Record<string, string> = Object.fromEntries(
+  Object.entries(RESOURCE_EXTRA as unknown as Record<string, unknown>)
+    .filter(([, value]) => typeof value === "string")
+    .map(([key, value]) => [key, value as string])
 )
+
+export const ICONS: Record<string, string> = { ...ICONSBase, ...EXTRA_ICONS }
