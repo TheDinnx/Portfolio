@@ -75,7 +75,9 @@ const player = initPlayer(PLAYLIST, 0)
 
 const find = initFind(view, () => {
   if (router.index !== SKILLS_INDEX && router.index < LEARN_INDEX) router.open(SKILLS_INDEX)
-})
+}, () =>
+  router.index >= LEARN_INDEX ? `search ${routes[router.index].name.toLowerCase()}` : 'search skills'
+)
 
 initRipple()
 initBurst()

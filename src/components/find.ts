@@ -7,7 +7,7 @@ export interface Find {
   blur: () => void
 }
 
-export function initFind(view: HTMLElement, ensureSkills: () => void): Find {
+export function initFind(view: HTMLElement, ensureSkills: () => void, hint: () => string): Find {
   const box = byId('find')
   const input = byId<HTMLInputElement>('fq')
 
@@ -28,6 +28,7 @@ export function initFind(view: HTMLElement, ensureSkills: () => void): Find {
 
   const open = (): void => {
     box.classList.add('on')
+    input.placeholder = hint()
     input.value = ''
     input.focus()
   }
@@ -40,6 +41,7 @@ export function initFind(view: HTMLElement, ensureSkills: () => void): Find {
   byId('fx').onclick = close
   input.addEventListener('input', () => {
     ensureSkills()
+    input.placeholder = hint()
     filter(input.value)
   })
 
