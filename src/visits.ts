@@ -1,6 +1,7 @@
 import { pad } from './utils'
 
-const storageKey = 'visitorNo'
+const storageKey = 'visitCount'
+const sessionKey = 'visitCounted'
 
 function readStored(): number {
   try {
@@ -18,10 +19,26 @@ function store(value: number): void {
   }
 }
 
+function counted(): boolean {
+  try {
+    return sessionStorage.getItem(sessionKey) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markCounted(): void {
+  try {
+    sessionStorage.setItem(sessionKey, '1')
+  } catch {
+    return
+  }
+}
+
 let current = readStored() || 1
 
 export function visitLabel(): string {
-  return `your visit #${pad(current, 4)}`
+  return `visits #${pad(current, 4)}`
 }
 
 export function visitDigits(): string {
@@ -39,17 +56,13 @@ function paint(): void {
 }
 
 export async function initVisits(): Promise<void> {
-  const saved = readStored()
-  if (saved > 0) {
-    current = saved
-    paint()
-    return
-  }
+  const first = !counted()
   try {
-    const res = await fetch('/api/visits', { method: 'POST' })
+    const res = await fetch('/api/visits', { method: first ? 'POST' : 'GET', cache: 'no-store' })
     if (!res.ok) return
     const data = (await res.json()) as { count?: number }
     if (typeof data.count !== 'number' || data.count < 1) return
+    if (first) markCounted()
     current = data.count
     store(current)
     paint()
