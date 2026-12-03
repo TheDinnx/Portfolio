@@ -13,9 +13,13 @@ function has(value?: string): value is string {
   return !!v && v !== '-'
 }
 
+const pauseIcon = 'M6 4h4v16H6zM14 4h4v16h-4z'
+const playIcon = 'M7 4v16l13-8z'
+
 export function initPlayer(playlist: Track[], startIndex: number, autoplay = true): Player {
   const playBtn = byId<HTMLButtonElement>('play')
   const label = playBtn.querySelector<HTMLSpanElement>('span')!
+  const icon = playBtn.querySelector<SVGPathElement>('svg path')!
   const np = byId('np')
   const eq = byId('eq')
   const songs = byId('sgs')
@@ -29,6 +33,7 @@ export function initPlayer(playlist: Track[], startIndex: number, autoplay = tru
   const setPlaying = (value: boolean): void => {
     playing = value
     label.textContent = value ? 'Pause' : 'Play'
+    icon.setAttribute('d', value ? pauseIcon : playIcon)
     eq.classList.toggle('on', value)
   }
 
