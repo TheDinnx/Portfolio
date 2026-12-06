@@ -1,6 +1,6 @@
 # MX
 
-My corner of the internet. It looks like a Netscape window sitting on a dying CRT and it behaves like one too: back and forward buttons that really go back and forward, a location bar that changes, a tiny music player, a fake visitor counter that is honest about being fake.
+My corner of the internet. It looks like a Netscape window sitting on a dying CRT and it behaves like one too: back and forward buttons that really go back and forward, a location bar that changes, a tiny music player and a real visitor counter backed by Cloudflare KV.
 
 No framework, no runtime dependencies. TypeScript, Vite, and a CSS file that got out of hand.
 
@@ -51,6 +51,13 @@ If both calls fail and there is no cache, Projects falls back to the short list 
 
 ```
 src/
+  main.ts          app bootstrap, navigation and event wiring
+  skillList.ts     skills list and categories
+  skillExtra.ts    extra skill details
+  resourceExtra.ts extra resource entries
+  visits.ts        visitor counter client
+  utils.ts         shared DOM and formatting helpers
+  types.ts         shared TypeScript types
   data.ts          everything that is about me lives here
   learnData.ts     tutorials and resources
   roadmapData.ts   roadmaps, categories and steps
@@ -59,6 +66,7 @@ src/
   pages/           one file per route, they only format data
   components/      player, stars, typer, clock, fx, find, window controls
   styles/main.css  the whole look
+functions/api/     Cloudflare Pages Functions (KV-backed visit counter)
 public/assets/     sky tile, profile gif, three songs
 ```
 
