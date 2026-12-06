@@ -1,5 +1,5 @@
 interface Env {
-  VISITS: {
+  VISITS?: {
     get(key: string): Promise<string | null>;
     put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
   };
@@ -40,6 +40,7 @@ async function hash(value: string, size = 8): Promise<string> {
 }
 
 async function readCount(env: Env): Promise<number> {
+  if (!env?.VISITS) return START_AT;
   const parsed = Number(await env.VISITS.get("count"));
   return Number.isFinite(parsed) && parsed > 0 ? parsed : START_AT;
 }
@@ -71,6 +72,9 @@ export const onRequestGet = async ({ env }: Context): Promise<Response> => {
 };
 
 export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
+  if (!env?.VISITS) {
+    return json({ ok: true, counted: false, count: START_AT });
+  }
   const address = request.headers.get("cf-connecting-ip") ?? "";
   if (!address || !looksLikeBrowser(request) || !fromOwnSite(request)) {
     return json({ ok: false, counted: false, count: await readCount(env) });
