@@ -3110,3 +3110,201 @@ body.zone .tear {
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 32px var(--c4, #444);
   }
 }
+
+.about .abt > .kv,
+.about .abt .donate {
+  --hi: oklch(from var(--c3, #272539) 0.74 0.11 h);
+  --edge: oklch(from var(--c3, #272539) 0.46 0.1 h);
+  background: var(--c1, #07060d);
+  border: 1px solid var(--edge);
+  box-shadow: 0 0 18px oklch(from var(--c3, #272539) 0.4 0.1 h / 0.45);
+}
+
+.about .abt > .kv::before {
+  border-bottom-color: var(--edge);
+  color: var(--hi);
+}
+
+.about .kv b,
+.about .abt h2,
+.about .abt h2::before,
+.about .abt .mail,
+.about .abt .mail a {
+  color: oklch(from var(--c3, #272539) 0.74 0.11 h);
+}
+
+.about .abt blockquote {
+  background:
+    linear-gradient(90deg, transparent, oklch(from var(--c3, #272539) 0.6 0.11 h), transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, oklch(from var(--c3, #272539) 0.6 0.11 h), transparent) bottom / 100% 1px no-repeat;
+}
+
+.about {
+  gap: 18px;
+}
+
+.about .pfp {
+  margin-bottom: 14px;
+}
+
+.about .cap {
+  margin: 0;
+}
+
+.about .abt p {
+  max-width: 62ch;
+}
+
+.about .abt h2::before {
+  color: #e4e1ff;
+  text-shadow: none;
+}
+
+.about .abt h2::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(#e4e1ff, #e4e1ff) center / 12px 2px no-repeat,
+    linear-gradient(#e4e1ff, #e4e1ff) center / 2px 12px no-repeat;
+}
+
+.about .abt blockquote {
+  --ray: oklch(from var(--c3, #272539) 0.66 0.13 h / 0.7);
+  background:
+    linear-gradient(90deg, transparent, var(--ray), transparent) top / 100% 4px no-repeat,
+    linear-gradient(90deg, transparent, var(--ray), transparent) bottom / 100% 4px no-repeat;
+}
+
+.about .abt h2::before {
+  width: 22px;
+  height: 22px;
+  margin: 0 -4px;
+  filter: none;
+  background:
+    radial-gradient(circle, #fff 0 2px, transparent 2.5px),
+    linear-gradient(#fff, #fff) center / 14px 1px no-repeat,
+    linear-gradient(#fff, #fff) center / 1px 14px no-repeat,
+    radial-gradient(circle, rgba(143, 160, 255, 0.35), transparent 70%);
+}
+
+.about .abt h2 {
+  font-size: 25px;
+}
+
+.about .kv b {
+  color: var(--pink);
+}
+
+.about .abt h2 {
+  color: #a0c0ff;
+  font-size: 22px;
+}
+
+.about .abt .mail {
+  color: #c9619c;
+}
+
+.about .abt .mail a {
+  color: var(--cyan);
+}
+
+.about .abt .badges {
+  gap: 8px;
+}
+
+.about .abt .badges .bd {
+  width: 88px;
+  height: 31px;
+  border: 1px solid #1b1a21;
+  box-shadow: inset 1px 1px 0 var(--hl), inset -1px -1px 0 var(--sh);
+  background: linear-gradient(var(--from), var(--to));
+  color: #fff;
+}
+
+.about .abt .badges .gh {
+  --from: #52525c;
+  --to: #202026;
+  --hl: #9e9ea4;
+  --sh: #0d0d0f;
+}
+
+.about .abt .badges .tk {
+  --from: #282828;
+  --to: #0a0a0a;
+  --hl: #63e4ed;
+  --sh: #992e49;
+}
+
+.about .abt .badges .xx {
+  --from: #2e2e2e;
+  --to: #0c0c0c;
+  --hl: #909090;
+  --sh: #0d0d0d;
+}
+
+.about .abt .badges .dc {
+  --from: #4a4d69;
+  --to: #32344a;
+  --hl: #707283;
+  --sh: #1b1b23;
+  color: #8e90a4;
+}
+
+.about .abt .badges .tg {
+  --from: #3597d4;
+  --to: #145078;
+  --hl: #9fd4f5;
+  --sh: #07202f;
+}
+
+:root {
+  --fringe: -1px 0 1px rgba(255, 60, 140, 0.45), 1px 0 1px rgba(60, 200, 255, 0.4);
+}
+
+.crt::before {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.25));
+}
+
+.crt .lens {
+  box-shadow:
+    0 0 0 80px #000,
+    inset 0 0 40px 8px rgba(0, 0, 0, 0.45),
+    inset 0 0 4px 2px rgba(160, 130, 255, 0.3);
+}
+
+#view {
+  background: linear-gradient(#34323f, #2e2c39);
+}
+
+:root {
+  --fringe: -1px 0 1px rgba(255, 60, 140, 0.45), 1px 0 1px rgba(60, 200, 255, 0.4);
+}
+
+.crt::before {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.25));
+}
+
+.crt .lens {
+  box-shadow:
+    0 0 0 80px #000,
+    inset 0 0 40px 8px rgba(0, 0, 0, 0.45),
+    inset 0 0 4px 2px rgba(160, 130, 255, 0.3);
+}
+
+#view {
+  background: linear-gradient(#34323f, #2e2c39);
+}
+
+.about .abt h2 {
+  font-size: 26px;
+}
+
+.about .abt h2 {
+  font-size: 29px;
+}
+
+.crt .lens {
+  display: none;
+}
