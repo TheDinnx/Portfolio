@@ -3090,9 +3090,9 @@ body.zone .tear {
   aspect-ratio: auto;
   padding: 7px;
   background:
-    linear-gradient(#2a2836, #2a2836) padding-box,
-    linear-gradient(145deg, #5a566e, #3b384a 35%, #2d2b39 70%, #4a475c) border-box;
-  border: 1px solid transparent;
+    linear-gradient(var(--c1, #07060d), var(--c1, #07060d)) padding-box,
+    linear-gradient(145deg, var(--c5, #555), var(--c4, #444), var(--c3, #333), var(--c2, #222), var(--c1, #111), var(--c3, #333), var(--c5, #555)) border-box;
+  border: 3px solid transparent;
   animation: pfp-glow 6s ease-in-out infinite;
 }
 
@@ -3104,9 +3104,9 @@ body.zone .tear {
 @keyframes pfp-glow {
   0%,
   100% {
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(90, 86, 110, 0.25);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px var(--c3, #333);
   }
   50% {
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 34px rgba(90, 86, 110, 0.5);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 32px var(--c4, #444);
   }
 }

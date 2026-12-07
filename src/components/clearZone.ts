@@ -1,4 +1,43 @@
-const TARGET = '.pfp img'
+const paint = (frame: HTMLElement, img: HTMLImageElement): void => {
+  if (!img.complete || !img.naturalWidth || frame.dataset.pal === img.src) return
+
+  const canvas = document.createElement('canvas')
+  canvas.width = 64
+  canvas.height = 48
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+  const buckets = new Map<number, number[]>()
+
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 200) continue
+    const key = ((data[i] >> 4) << 8) | ((data[i + 1] >> 4) << 4) | (data[i + 2] >> 4)
+    const sum = buckets.get(key) ?? [0, 0, 0, 0]
+    sum[0] += data[i]
+    sum[1] += data[i + 1]
+    sum[2] += data[i + 2]
+    sum[3] += 1
+    buckets.set(key, sum)
+  }
+
+  const picked: number[][] = []
+  for (const [r, g, b, n] of Array.from(buckets.values()).sort((x, y) => y[3] - x[3])) {
+    const color = [r, g, b].map((v) => Math.round(v / n))
+    const unique = picked.every((p) => Math.hypot(p[0] - color[0], p[1] - color[1], p[2] - color[2]) > 22)
+    if (unique) picked.push(color)
+    if (picked.length === 5) break
+  }
+  if (!picked.length) return
+
+  picked.sort((x, y) => x[0] + x[1] + x[2] - (y[0] + y[1] + y[2]))
+  for (let i = 0; i < 5; i++) {
+    const color = picked[Math.min(i, picked.length - 1)]
+    frame.style.setProperty(`--c${i + 1}`, `rgb(${color.join(' ')})`)
+  }
+  frame.dataset.pal = img.src
+}
 
 export function initClearZone(): void {
   const top = document.createElement('img')
@@ -13,9 +52,12 @@ export function initClearZone(): void {
   }
 
   const place = (): void => {
-    const img = document.querySelector<HTMLImageElement>(TARGET)
-    const covered = document.querySelector('#find.on, .fxpop:not([hidden]), #win.off')
-    if (!img || covered) return hide()
+    const frame = document.querySelector<HTMLElement>('.pfp')
+    const img = frame?.querySelector('img')
+    if (!frame || !img) return hide()
+    paint(frame, img)
+
+    if (document.querySelector('#find.on, .fxpop:not([hidden]), #win.off')) return hide()
 
     const r = img.getBoundingClientRect()
     if (!r.width || !r.height) return hide()
