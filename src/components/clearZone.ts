@@ -1,118 +1,48 @@
-const TARGET = '.pfp'
-const STYLE_ID = 'clear-zone-style'
-const STATIC_ID = 'clear-zone-static'
+const TARGET = '.pfp img'
 
 export function initClearZone(): void {
-  const body = document.body
+  const top = document.createElement('img')
+  top.alt = ''
+  top.setAttribute('aria-hidden', 'true')
+  top.style.cssText =
+    'position:absolute;left:0;top:0;z-index:101;display:none;margin:0;pointer-events:none;object-fit:cover;object-position:center'
+  document.body.appendChild(top)
 
-  let staticStyle = document.getElementById(STATIC_ID) as HTMLStyleElement | null
-  if (!staticStyle) {
-    staticStyle = document.createElement('style')
-    staticStyle.id = STATIC_ID
-    staticStyle.textContent = `
-      @keyframes clear-zone-grain {
-        0%, 100% { background-position: 0 0; }
-        33% { background-position: -30px 20px; }
-        66% { background-position: 25px -35px; }
-      }
-    `
-    document.head.appendChild(staticStyle)
+  const hide = (): void => {
+    top.style.display = 'none'
   }
 
-  let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null
-  if (!style) {
-    style = document.createElement('style')
-    style.id = STYLE_ID
-    document.head.appendChild(style)
-  }
+  const place = (): void => {
+    const img = document.querySelector<HTMLImageElement>(TARGET)
+    const covered = document.querySelector('#find.on, .fxpop:not([hidden]), #win.off')
+    if (!img || covered) return hide()
 
-  let key = ''
-  let current: HTMLElement | null = null
+    const r = img.getBoundingClientRect()
+    if (!r.width || !r.height) return hide()
 
-  const round = (n: number): number => Math.round(n * 100) / 100
+    const src = img.currentSrc || img.src
+    if (top.src !== src) top.src = src
 
-  const maskRules = (px: number, py: number, w: number, h: number): string => {
-    const layer = 'linear-gradient(#000, #000)'
-    return `
-      -webkit-mask-image: ${layer}, ${layer};
-      mask-image: ${layer}, ${layer};
-      -webkit-mask-size: 100% 100%, ${w}px ${h}px;
-      mask-size: 100% 100%, ${w}px ${h}px;
-      -webkit-mask-position: 0 0, ${px}px ${py}px;
-      mask-position: 0 0, ${px}px ${py}px;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-    `
-  }
+    top.style.display = 'block'
+    top.style.width = `${r.width}px`
+    top.style.height = `${r.height}px`
 
-  const build = (x: number, y: number, w: number, h: number): string => `
-    html body.zone::before,
-    html body.zone::after {
-      ${maskRules(x, y, w, h)}
-    }
-    html body.zone .noise {
-      ${maskRules(x + 60, y + 60, w, h)}
-      transform: none;
-      animation: clear-zone-grain 0.8s steps(3) infinite;
-    }
-  `
+    const now = top.getBoundingClientRect()
+    const dx = r.left - now.left
+    const dy = r.top - now.top
+    if (Math.abs(dx) > 0.5) top.style.left = `${parseFloat(top.style.left) + dx}px`
+    if (Math.abs(dy) > 0.5) top.style.top = `${parseFloat(top.style.top) + dy}px`
 
-  const clear = (): void => {
-    key = ''
-    if (style) style.textContent = ''
-    if (body.classList.contains('zone')) {
-      body.classList.remove('zone')
-      void body.offsetHeight
-    }
+    const view = document.querySelector('#view')?.getBoundingClientRect()
+    const cutTop = view ? Math.max(0, view.top - r.top) : 0
+    const cutBottom = view ? Math.max(0, r.bottom - view.bottom) : 0
+    top.style.clipPath = `inset(${cutTop}px 0 ${cutBottom}px 0)`
   }
 
   const step = (): void => {
-    const el = document.querySelector<HTMLElement>(TARGET)
-
-    if (el !== current) {
-      current = el
-      clear()
-    }
-
-    if (!el) {
-      if (key !== '') clear()
-    } else {
-      const r = el.getBoundingClientRect()
-      if (r.width < 1 || r.height < 1) {
-        if (key !== '') clear()
-      } else {
-        const x = round(r.left)
-        const y = round(r.top)
-        const w = round(r.width)
-        const h = round(r.height)
-        const next = `${x}|${y}|${w}|${h}`
-        if (next !== key) {
-          key = next
-          body.style.setProperty('--zx', `${x}px`)
-          body.style.setProperty('--zy', `${y}px`)
-          body.style.setProperty('--zw', `${w}px`)
-          body.style.setProperty('--zh', `${h}px`)
-          if (style) style.textContent = build(x, y, w, h)
-          void body.offsetHeight
-          if (!body.classList.contains('zone')) body.classList.add('zone')
-        }
-      }
-    }
-
+    place()
     requestAnimationFrame(step)
   }
-
-  const invalidate = (): void => {
-    key = ''
-  }
-
-  document.addEventListener('load', invalidate, true)
-  window.addEventListener('resize', invalidate)
-  window.addEventListener('orientationchange', invalidate)
-  window.addEventListener('pageshow', invalidate)
-  window.addEventListener('hashchange', invalidate)
 
   requestAnimationFrame(step)
 }
