@@ -55,6 +55,7 @@ src/
   skillList.ts     skills list and categories
   skillExtra.ts    extra skill details
   resourceExtra.ts extra resource entries
+  components/clearZone.ts  tracks the .pfp box and cuts a hole in the CRT overlays (vignette, scanlines, noise) so the photo stays clean
   visits.ts        visitor counter client
   utils.ts         shared DOM and formatting helpers
   types.ts         shared TypeScript types
