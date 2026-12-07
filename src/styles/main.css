@@ -3088,53 +3088,25 @@ body.zone .tear {
 
 .about .pfp {
   aspect-ratio: auto;
-  padding: 3px 4px 4px;
-  background: var(--face);
-  border: 2px solid;
-  border-color: var(--raised);
-  box-shadow: 0 0 0 1px #000, 5px 5px 0 rgba(0, 0, 0, 0.55);
-}
-
-.about .pfp::before {
-  content: "mx@wired";
-  display: block;
-  margin-bottom: 5px;
-  padding: 2px 6px;
+  padding: 7px;
   background:
-    linear-gradient(var(--face), var(--face)) right 4px center / 11px 10px no-repeat,
-    linear-gradient(var(--face), var(--face)) right 19px center / 11px 10px no-repeat,
-    linear-gradient(var(--face), var(--face)) right 32px center / 11px 10px no-repeat,
-    linear-gradient(90deg, #1c0a5e, #7152d6);
-  color: #fff;
-  font: 700 11px/16px var(--ui);
-  text-align: left;
-  text-shadow: none;
+    linear-gradient(#2a2836, #2a2836) padding-box,
+    linear-gradient(145deg, #8fa0ff, #4a3fa8 28%, #2b2c78 70%, #a8487f) border-box;
+  border: 1px solid transparent;
+  animation: pfp-glow 6s ease-in-out infinite;
 }
 
 .about .pfp img {
   height: auto;
   aspect-ratio: 4 / 3;
-  box-shadow: -2px -2px 0 var(--shade), 2px 2px 0 var(--light);
 }
 
-.about .pfp::after {
-  content: "Document: Done";
-  display: block;
-  margin-top: 5px;
-  padding: 1px 6px;
-  border: 1px solid;
-  border-color: var(--sunken);
-  background: repeating-linear-gradient(90deg, #2b2a9a 0 7px, transparent 7px 9px) right 4px center / 0 9px no-repeat;
-  color: #111;
-  font: 11px/15px var(--ui);
-  text-align: left;
-  text-shadow: none;
-  animation: pfp-load 4s steps(10) infinite;
-}
-
-@keyframes pfp-load {
-  70%,
+@keyframes pfp-glow {
+  0%,
   100% {
-    background-size: 90px 9px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(74, 63, 168, 0.3);
+  }
+  50% {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 34px rgba(110, 90, 230, 0.55);
   }
 }
