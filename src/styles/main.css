@@ -688,7 +688,7 @@ blockquote {
 
 .about {
   display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 22px;
 }
@@ -708,10 +708,10 @@ blockquote {
   aspect-ratio: 4 / 3;
   margin: 0 auto 10px;
   overflow: hidden;
-  background: #000;
+  background: #0b0a16;
   border: 2px solid;
   border-color: #fff #d5d3e6 #d5d3e6 #fff;
-  box-shadow: 4px 4px 0 rgba(8, 5, 40, 0.65), 0 0 22px rgba(120, 90, 255, 0.28);
+  box-shadow: 4px 4px 0 rgba(8, 5, 40, 0.65);
 }
 
 .pfp img {
@@ -719,18 +719,7 @@ blockquote {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
-  filter: saturate(0.72) contrast(1.06) brightness(0.9);
-}
-
-.pfp::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at center, transparent 55%, rgba(6, 3, 30, 0.55) 100%),
-    linear-gradient(rgba(70, 50, 170, 0.18), rgba(70, 50, 170, 0.18));
-  pointer-events: none;
+  object-position: center;
 }
 
 .cap {
@@ -2958,4 +2947,141 @@ body.fx-no-scan #zoomFx {
 
 body.fx-no-vignette #zoomFx::before {
   display: none;
+}
+
+body.zone::before,
+body.zone::after,
+body.zone .noise {
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, var(--zw) var(--zh);
+  -webkit-mask-position: 0 0, var(--zx) var(--zy);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-size: 100% 100%, var(--zw) var(--zh);
+  mask-position: 0 0, var(--zx) var(--zy);
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+
+body.zone .noise {
+  -webkit-mask-position: 0 0, calc(var(--zx) + 60px) calc(var(--zy) + 60px);
+  mask-position: 0 0, calc(var(--zx) + 60px) calc(var(--zy) + 60px);
+}
+
+@keyframes noise-zone {
+  0%,
+  100% {
+    -webkit-mask-position: 0 0, calc(var(--zx) + 60px) calc(var(--zy) + 60px);
+    mask-position: 0 0, calc(var(--zx) + 60px) calc(var(--zy) + 60px);
+  }
+  33% {
+    -webkit-mask-position: 0 0, calc(var(--zx) + 90px) calc(var(--zy) + 40px);
+    mask-position: 0 0, calc(var(--zx) + 90px) calc(var(--zy) + 40px);
+  }
+  66% {
+    -webkit-mask-position: 0 0, calc(var(--zx) + 35px) calc(var(--zy) + 95px);
+    mask-position: 0 0, calc(var(--zx) + 35px) calc(var(--zy) + 95px);
+  }
+}
+
+body.zone .noise {
+  animation: noise 0.8s steps(3) infinite, noise-zone 0.8s steps(3) infinite;
+}
+
+body.zone .roll,
+body.zone .tear {
+  display: none;
+}
+
+#view:has(.about) h1,
+#view:has(.about) .hello {
+  text-align: center;
+}
+
+#view:has(.about) .term {
+  max-width: 520px;
+  margin: 0 auto 16px;
+}
+
+.about {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about .pfp {
+  max-width: 420px;
+}
+
+.about .cap {
+  margin-bottom: 22px;
+}
+
+.about .abt {
+  width: 100%;
+  text-align: center;
+}
+
+.about .abt p {
+  max-width: 62ch;
+  margin: 0 auto 14px;
+  color: #d4d1e8;
+  line-height: 1.75;
+}
+
+.about .abt blockquote {
+  max-width: 540px;
+  margin: 26px auto;
+  padding: 16px 12px;
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent, var(--pink), transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--pink), transparent) bottom / 100% 1px no-repeat;
+  font-size: 17px;
+}
+
+.about .abt > .kv {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 18px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px 20px 16px;
+  background: rgba(8, 5, 22, 0.55);
+  border: 1px solid #3b3590;
+  text-align: left;
+}
+
+.about .abt > .kv::before {
+  content: "~/profile";
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #3b3590;
+  color: var(--dim);
+}
+
+.about .abt h2 {
+  justify-content: center;
+  margin: 34px 0 12px;
+  font-size: 22px;
+}
+
+.about .abt .badges {
+  justify-content: center;
+}
+
+.about .abt .mail {
+  margin-top: 12px;
+}
+
+.about .abt .donate {
+  margin: 6px auto 0;
+  text-align: center;
+}
+
+.about .abt .donate .kv {
+  grid-template-columns: max-content max-content;
+  justify-content: center;
+  margin: 0 auto;
+  text-align: left;
 }
