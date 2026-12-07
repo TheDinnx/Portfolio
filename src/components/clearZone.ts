@@ -1,8 +1,23 @@
 const TARGET = '.pfp'
 const STYLE_ID = 'clear-zone-style'
+const STATIC_ID = 'clear-zone-static'
 
 export function initClearZone(): void {
   const body = document.body
+
+  let staticStyle = document.getElementById(STATIC_ID) as HTMLStyleElement | null
+  if (!staticStyle) {
+    staticStyle = document.createElement('style')
+    staticStyle.id = STATIC_ID
+    staticStyle.textContent = `
+      @keyframes clear-zone-grain {
+        0%, 100% { background-position: 0 0; }
+        33% { background-position: -30px 20px; }
+        66% { background-position: 25px -35px; }
+      }
+    `
+    document.head.appendChild(staticStyle)
+  }
 
   let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null
   if (!style) {
@@ -13,16 +28,14 @@ export function initClearZone(): void {
 
   let key = ''
   let current: HTMLElement | null = null
-  let tick = 0
 
   const round = (n: number): number => Math.round(n * 100) / 100
 
-  const maskRules = (px: number, py: number, w: number, h: number, alpha: string): string => {
-    const full = 'linear-gradient(#000, #000)'
-    const hole = `linear-gradient(rgba(0,0,0,${alpha}), rgba(0,0,0,${alpha}))`
+  const maskRules = (px: number, py: number, w: number, h: number): string => {
+    const layer = 'linear-gradient(#000, #000)'
     return `
-      -webkit-mask-image: ${full}, ${hole};
-      mask-image: ${full}, ${hole};
+      -webkit-mask-image: ${layer}, ${layer};
+      mask-image: ${layer}, ${layer};
       -webkit-mask-size: 100% 100%, ${w}px ${h}px;
       mask-size: 100% 100%, ${w}px ${h}px;
       -webkit-mask-position: 0 0, ${px}px ${py}px;
@@ -34,27 +47,17 @@ export function initClearZone(): void {
     `
   }
 
-  const frame = (x: number, y: number, ox: number, oy: number): string =>
-    `-webkit-mask-position: 0 0, ${x + ox}px ${y + oy}px; mask-position: 0 0, ${x + ox}px ${y + oy}px;`
-
-  const build = (x: number, y: number, w: number, h: number): string => {
-    const alpha = tick % 2 === 0 ? '1' : '0.999'
-    return `
-      html body.zone::before,
-      html body.zone::after {
-        ${maskRules(x, y, w, h, alpha)}
-      }
-      html body.zone .noise {
-        ${maskRules(x + 60, y + 60, w, h, alpha)}
-        animation: noise 0.8s steps(3) infinite, clear-zone-noise 0.8s steps(3) infinite;
-      }
-      @keyframes clear-zone-noise {
-        0%, 100% { ${frame(x, y, 60, 60)} }
-        33% { ${frame(x, y, 90, 40)} }
-        66% { ${frame(x, y, 35, 95)} }
-      }
-    `
-  }
+  const build = (x: number, y: number, w: number, h: number): string => `
+    html body.zone::before,
+    html body.zone::after {
+      ${maskRules(x, y, w, h)}
+    }
+    html body.zone .noise {
+      ${maskRules(x + 60, y + 60, w, h)}
+      transform: none;
+      animation: clear-zone-grain 0.8s steps(3) infinite;
+    }
+  `
 
   const clear = (): void => {
     key = ''
@@ -87,7 +90,6 @@ export function initClearZone(): void {
         const next = `${x}|${y}|${w}|${h}`
         if (next !== key) {
           key = next
-          tick++
           body.style.setProperty('--zx', `${x}px`)
           body.style.setProperty('--zy', `${y}px`)
           body.style.setProperty('--zw', `${w}px`)
