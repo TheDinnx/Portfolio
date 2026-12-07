@@ -3091,7 +3091,7 @@ body.zone .tear {
   padding: 7px;
   background:
     linear-gradient(#2a2836, #2a2836) padding-box,
-    linear-gradient(145deg, #8fa0ff, #4a3fa8 28%, #2b2c78 70%, #a8487f) border-box;
+    linear-gradient(145deg, #5a566e, #3b384a 35%, #2d2b39 70%, #4a475c) border-box;
   border: 1px solid transparent;
   animation: pfp-glow 6s ease-in-out infinite;
 }
@@ -3104,9 +3104,9 @@ body.zone .tear {
 @keyframes pfp-glow {
   0%,
   100% {
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(74, 63, 168, 0.3);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(90, 86, 110, 0.25);
   }
   50% {
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 34px rgba(110, 90, 230, 0.55);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 34px rgba(90, 86, 110, 0.5);
   }
 }
