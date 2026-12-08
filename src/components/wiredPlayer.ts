@@ -13,6 +13,25 @@ export function initWiredPlayer(audio: HTMLAudioElement): void {
 <div class="wp-songs"></div>`
   document.body.appendChild(box)
 
+  const loops = [document.createElement('button'), document.createElement('button')]
+  for (const btn of loops) {
+    btn.className = 'pb loop'
+    btn.title = 'loop'
+    btn.setAttribute('aria-label', 'loop')
+    btn.setAttribute('aria-pressed', 'false')
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3"/></svg>'
+    btn.onclick = () => {
+      audio.loop = !audio.loop
+      for (const b of loops) {
+        b.classList.toggle('on', audio.loop)
+        b.setAttribute('aria-pressed', String(audio.loop))
+      }
+    }
+  }
+  document.getElementById('next')?.after(loops[0])
+  box.querySelector('[data-a="next"]')?.after(loops[1])
+
   const bar = box.querySelector<HTMLElement>('.title')!
   bar.onpointerdown = (down: PointerEvent) => {
     if ((down.target as HTMLElement).closest('button')) return

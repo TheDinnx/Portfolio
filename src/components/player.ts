@@ -142,7 +142,9 @@ export function initPlayer(playlist: Track[], startIndex: number, autoplay = tru
   })
 
   audio.onended = () => {
-    load(index + 1)
+    if (!audio.ended) return
+    const done = playlist.findIndex((t) => audio.src.endsWith(encodeURI(t.src)))
+    load((done < 0 ? index : done) + 1)
     play()
   }
   playBtn.onclick = toggle

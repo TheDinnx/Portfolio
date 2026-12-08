@@ -3653,3 +3653,29 @@ body .rgroup h2::before {
   transition: transform 0.12s ease-out;
   will-change: transform;
 }
+
+.pb.loop svg,
+.wp .pb.loop svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #111;
+  stroke-width: 2.4;
+}
+
+.pb.loop.on {
+  border-color: var(--sunken);
+  background: #b3b3bb;
+}
+
+.pb.loop.on svg {
+  stroke: #2b2a9a;
+}
+
+.about .abt .badges .dc {
+  --from: #6f7cf5;
+  --to: #3a43b0;
+  --hl: #b3bbff;
+  --sh: #1b1f5c;
+  color: #fff;
+}

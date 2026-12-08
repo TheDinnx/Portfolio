@@ -42,7 +42,7 @@ export const TICKER =
 
 export const TERM: string[] = [
   'whoami',
-  'fastfetch',
+  './connect.sh --wired',
   'cat skills.txt',
   'cat contact.txt',
   'echo $STATUS'
