@@ -57,8 +57,8 @@ export function initBurst(): void {
 
   const fit = (): void => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    w = window.innerWidth
-    h = window.innerHeight
+    w = Math.round(canvas.getBoundingClientRect().width)
+    h = Math.round(canvas.getBoundingClientRect().height)
     canvas.width = Math.floor(w * dpr)
     canvas.height = Math.floor(h * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -98,7 +98,9 @@ export function initBurst(): void {
     'pointerdown',
     (e: PointerEvent) => {
       if (e.button !== 0) return
-      dots.push(...spawn(e.clientX, e.clientY, performance.now()))
+      const box = canvas.getBoundingClientRect()
+      if (Math.round(box.width) !== w || Math.round(box.height) !== h) fit()
+      dots.push(...spawn(e.clientX - box.left, e.clientY - box.top, performance.now()))
       if (dots.length > 160) dots.splice(0, dots.length - 160)
       if (!running) {
         running = true

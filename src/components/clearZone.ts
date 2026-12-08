@@ -57,7 +57,7 @@ export function initClearZone(): void {
     if (!frame || !img) return hide()
     paint(frame, img)
 
-    if (document.querySelector('#find.on, .fxpop:not([hidden]), #win.off')) return hide()
+    if (document.querySelector('.wp:not([hidden]), #find.on, .fxpop:not([hidden]), #win.off')) return hide()
 
     const r = img.getBoundingClientRect()
     if (!r.width || !r.height) return hide()

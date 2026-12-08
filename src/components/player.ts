@@ -1,3 +1,4 @@
+import { initWiredPlayer } from './wiredPlayer'
 import type { Track } from '../types'
 import { byId, esc } from '../utils'
 
@@ -25,6 +26,7 @@ export function initPlayer(playlist: Track[], startIndex: number, autoplay = tru
   const songs = byId('sgs')
   const audio = new Audio()
   audio.preload = 'auto'
+  initWiredPlayer(audio)
 
   let index = startIndex
   let playing = false

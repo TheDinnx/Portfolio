@@ -27,7 +27,7 @@ export const ABOUT: string[] = [
 export const QUOTE = 'Visual feedback, clean architecture, smooth interactions.'
 
 export const PLAYLIST: Track[] = [
-  { title: 'Sabbath', src: '/assets/songs/sabbath.mp3' },
+  { title: 'Sabbath', artist: '川越好博', src: '/assets/songs/sabbath.mp3' },
   {
     title: 'Duvet',
     artist: 'b\u00f4a',

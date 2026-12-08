@@ -1,6 +1,7 @@
 import { initBackgroundScale, initStars } from './components/stars'
 import { initClock } from './components/clock'
 import { initRipple } from './components/ripple'
+import { initTilt } from './components/tilt'
 import { initBurst } from './components/burst'
 import { initStatusLink } from './components/statusLink'
 import { initFind } from './components/find'
@@ -82,6 +83,7 @@ const find = initFind(view, () => {
 )
 
 initRipple()
+initTilt()
 initBurst()
 initStars()
 initBackgroundScale()
