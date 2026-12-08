@@ -1,4 +1,4 @@
-**MX**
+<h1>MX</h1>
 
 My corner of the internet: a Netscape window sitting on a dying CRT. TypeScript, Vite and plain CSS, with no framework and no runtime dependencies.
 
