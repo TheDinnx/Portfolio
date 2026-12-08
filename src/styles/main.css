@@ -3679,3 +3679,12 @@ body .rgroup h2::before {
   --sh: #1b1f5c;
   color: #fff;
 }
+
+.about .abt .mail {
+  color: #cfcbe6;
+  text-shadow: none;
+}
+
+.about .abt .mail a {
+  text-shadow: none;
+}
