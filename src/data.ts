@@ -43,7 +43,8 @@ export const TICKER =
 export const TERM: string[] = [
   'whoami',
   './connect.sh --wired',
-  'cat skills.txt',
+  'cat /dev/wired',
+  'ls ~/memories',
   'cat contact.txt',
   'echo $STATUS'
 ]
